@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Buyer Dashboard</title>
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body class="buyer">
+
+<div class="container">
+  <div class="sidebar">
+    <h2 class="highlight">Buyer</h2>
+<a href="/buyer">Dashboard</a>
+<a href="/buyer/products">Browse Products</a>
+<a href="/buyer/bids">My Bids</a>
+<a href="/buyer/orders">Orders</a>
+<a href="/auth/logout">Logout</a>
+
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <h2>Buyer Dashboard</h2>
+      <span>Welcome <%= user ? user.name : 'Guest' %></span>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Active Bids</h3>
+        <span class="highlight">0</span>
+      </div>
+      <div class="card">
+        <h3>Won Bids</h3>
+        <span class="highlight">0</span>
+      </div>
+      <div class="card">
+        <h3>Total Orders</h3>
+        <span class="highlight">0</span>
+      </div>
+      <div class="card">
+        <h3>Total Spent</h3>
+        <span class="highlight">₹0</span>
+      </div>
+    </div>
+
+    <table>
+      <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Bid</th>
+      </tr>
+      <% (products || []).forEach(p => { %>
+      <tr>
+        <td><%= p.name %></td>
+        <td>₹<%= p.price || p.basePrice || 0 %></td>
+        <td>
+          <form action="/buyer/bid/<%= p._id %>" method="POST">
+            <input type="number" name="amount" required>
+            <button>Bid</button>
+          </form>
+        </td>
+      </tr>
+      <% }) %>
+    </table>
+  </div>
+</div>
+
+</body>
+</html>

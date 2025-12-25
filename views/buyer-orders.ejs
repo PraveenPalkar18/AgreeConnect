@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders - Buyer Dashboard</title>
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <style>
+    .orders-table {
+      width: 100%;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .orders-table th {
+      background: linear-gradient(135deg, #1e88e5 0%, #42a5f5 100%);
+      color: white;
+      padding: 15px;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .orders-table td {
+      padding: 15px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .orders-table tr:hover {
+      background: #f9f9f9;
+    }
+
+    .orders-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .order-id {
+      font-family: 'Courier New', monospace;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .price-cell {
+      font-weight: 700;
+      color: #1e88e5;
+      font-size: 20px;
+    }
+
+    .date-cell {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .empty-state-icon {
+      font-size: 64px;
+      margin-bottom: 20px;
+      opacity: 0.3;
+    }
+
+    .empty-state h3 {
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    .empty-state p {
+      color: #999;
+    }
+  </style>
+</head>
+<body class="buyer">
+
+<div class="container">
+  <div class="sidebar">
+    <h2 class="highlight">Buyer</h2>
+    <a href="/buyer">Dashboard</a>
+    <a href="/buyer/products">Browse Products</a>
+    <a href="/buyer/bids">My Bids</a>
+    <a href="/buyer/orders" style="background: #e3f2fd; color: #1e88e5; font-weight: 600;">Orders</a>
+    <a href="/auth/logout" style="color: #d32f2f; margin-top: 20px;">Logout</a>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <h2>My Orders</h2>
+      <span>Welcome <%= user ? user.name : 'Buyer' %></span>
+    </div>
+
+    <% if (!orders || orders.length === 0) { %>
+      <div class="empty-state">
+        <div class="empty-state-icon">📦</div>
+        <h3>No Orders Yet</h3>
+        <p>Your completed orders will appear here</p>
+      </div>
+    <% } else { %>
+      <table class="orders-table">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Final Price</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% orders.forEach(o => { %>
+            <tr>
+              <td class="order-id"><%= o._id.toString().substring(0, 8) %>...</td>
+              <td class="price-cell">₹<%= o.finalPrice || o.total || 0 %></td>
+              <td class="date-cell"><%= o.date ? new Date(o.date).toLocaleDateString() : 'N/A' %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } %>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Farmer Dashboard</title>
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body class="farmer">
+
+<div class="container">
+  <div class="sidebar">
+    <h2 class="highlight">Farmer</h2>
+<a href="/farmer">Dashboard</a>
+<a href="/farmer/add-product">Add Product</a>
+<a href="/farmer/products">My Products</a>
+<a href="/farmer/orders">Orders</a>
+<a href="/auth/logout">Logout</a>
+
+  </div>
+
+    <div class="main">
+      <div class="topbar">
+        <h2>Farmer Dashboard</h2>
+        <span>Welcome <%= user ? user.name : 'Guest' %></span>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Total Products</h3>
+          <span class="highlight"><%= (products || []).length %></span>
+        </div>
+        <div class="card">
+          <h3>Active Bids</h3>
+          <span class="highlight">0</span>
+        </div>
+      </div>
+
+      <table>
+        <tr>
+          <th>Product</th>
+          <th>Price</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+        <% (products || []).forEach(p => { %>
+        <tr>
+          <td><%= p.name %></td>
+          <td>₹<%= p.price || p.basePrice || 0 %></td>
+          <td><%= p.status || 'N/A' %></td>
+          <td>
+            <form action="/farmer/close/<%= p._id %>" method="POST">
+              <button>Close</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </table>
+  </div>
+</div>
+
+</body>
+</html>
